@@ -9,13 +9,13 @@ const css = `.at{padding:12px 4px 16px;box-sizing:border-box}
  box-shadow:0 15px 36px #020e1940,0 2px 4px #020b1266;overflow:hidden;
  font:16px/1.45 Georgia,"Times New Roman",serif
 }
-.at details{background:radial-gradient(ellipse at 50% 25%,#205052,transparent 74%),repeating-linear-gradient(100deg,#ffffff03 0 1px,transparent 1px 4px),#08191e;border-radius:21px 21px 11px 11px;box-shadow:inset 0 0 0 3px #051115,inset 0 0 0 4px #a27444;overflow:hidden}
-.at summary{display:flex;align-items:center;gap:10px;min-height:58px;list-style:none;padding:12px 19px;color:#ffdfaa}
-.at summary::-webkit-details-marker{display:none}
-.at summary strong{font:normal clamp(21px,6.2cqw,28px)/1.2 Georgia,serif;letter-spacing:.01em}
+.at .dial-body{background:radial-gradient(ellipse at 50% 25%,#205052,transparent 74%),repeating-linear-gradient(100deg,#ffffff03 0 1px,transparent 1px 4px),#08191e;border-radius:21px 21px 11px 11px;box-shadow:inset 0 0 0 3px #051115,inset 0 0 0 4px #a27444;overflow:hidden}
+.at .dial-title{display:flex;align-items:center;gap:10px;min-height:58px;list-style:none;padding:12px 19px;color:#ffdfaa}
+
+.at .dial-title strong{font:normal clamp(21px,6.2cqw,28px)/1.2 Georgia,serif;letter-spacing:.01em}
 .at .day{margin-left:auto;color:#ffe8bd;font:600 13px/1.2 system-ui;white-space:nowrap}
-.at summary::after{content:"+";font:20px Georgia;color:var(--metal)}
-.at [open] summary::after{content:"−"}
+
+
 .at .aperture{position:relative;margin:0 5px}
 .at svg{display:block}
 .at .panorama{width:100%;height:auto}
@@ -46,7 +46,7 @@ const css = `.at{padding:12px 4px 16px;box-sizing:border-box}
 @keyframes ug-train{0%{offset-distance:0%}85%,100%{offset-distance:100%}}
 .at .still *{animation-play-state:paused!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.at .index{transition:none}}
-@media(max-width:360px){.at summary{gap:7px;padding-inline:14px}.at .register{margin-inline:4%}}
+@media(max-width:360px){.at .dial-title{gap:7px;padding-inline:14px}.at .register{margin-inline:4%}}
 .at .enamel{background:linear-gradient(135deg,#1b4042,#07171f 80%);border-radius:21px 21px 11px 11px;padding:0 7px 20px;box-shadow:inset 0 0 0 3px #081519,inset 0 0 0 4px #b48752;text-align:center}
 .at .mast{color:#edc78c;letter-spacing:.17em;font:600 11px system-ui;display:flex;align-items:center;justify-content:center;gap:10px;height:54px}
 .at .mast:before,.at .mast:after{content:"";width:9%;height:4px;border-block:1px solid #b38954}
@@ -57,15 +57,15 @@ const css = `.at{padding:12px 4px 16px;box-sizing:border-box}
 .at .ledger small{margin:0;white-space:nowrap;color:#e6c290}
 .at .day{font:normal clamp(16px,4.7cqw,21px) Georgia;color:var(--accent)}
 .at .housing{background:linear-gradient(122deg,var(--bronze),var(--metal) 14%,var(--bronze) 38%,var(--metal) 66%,var(--bronze))}
-.at details,.at .enamel{background:radial-gradient(ellipse at 48% 5%,var(--top),var(--deep) 80%);box-shadow:inset 0 0 0 3px #050f19,inset 0 0 0 4px var(--metal)}
-.at .place,.at summary,.at .mast,.at .ledger small,.at .dispatch small,.at .time{color:var(--metal)}
+.at .dial-body,.at .enamel{background:radial-gradient(ellipse at 48% 5%,var(--top),var(--deep) 80%);box-shadow:inset 0 0 0 3px #050f19,inset 0 0 0 4px var(--metal)}
+.at .place,.at .dial-title,.at .mast,.at .ledger small,.at .dispatch small,.at .time{color:var(--metal)}
 .at .dispatch{background:linear-gradient(120deg,var(--deep),#061019);border-color:var(--metal)}
 .at .mast:before,.at .mast:after{border-color:var(--metal)}
 .at .mast{letter-spacing:.11em;gap:6px}
 .at[data-ai=ADAM] .caption{font-family:monospace;font-size:14px}
 :host{display:block;white-space:normal;letter-spacing:normal;text-align:left;font-style:normal;font-weight:400;line-height:normal;text-shadow:none;--shadowWidth:0}
 .at .housing{--accent:#7df4ed;--metal:#ffcc88;--bronze:#50331f;--top:#1c4549;--deep:#061c24;--surface:#358694;--ocean:#063041;--angle:16deg;overflow-wrap:anywhere}
-.at summary{cursor:pointer;flex-wrap:wrap}
+.at .dial-title{flex-wrap:wrap}
 .at .day{white-space:normal}
 .at .ledger div{flex-wrap:wrap}
 .at .ledger span{margin-left:auto}
@@ -113,11 +113,11 @@ const sceneArt = `<div class="housing">
 <div class="air"></div>
 </div></div>`;
 const clockArt = ` <div class="housing" aria-label="Chronology instrument">
-  <details open>
-   <summary class="cursor-interaction">
+  <div class="dial-body">
+   <div class="dial-title">
     <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 2 26 12 24 23 14 30 4 23 2 12Z M14 7 21 13 20 21 14 25 8 21 7 13Z M14 2V8M14 25V30M2 12 8 14M26 12 20 14"/><path d="M14 10v7l4 2"/></g><circle cx="14" cy="17" r="1.7" fill="var(--accent)"/></svg>
     <strong>Chronology</strong><span class="day"></span>
-   </summary>
+   </div>
    <div class="aperture">
     <svg class="panorama" viewBox="0 0 600 484" role="img" aria-label="A brass time dial over the underwater skyline of Neo-Rapture">
      <defs>
@@ -227,7 +227,7 @@ const clockArt = ` <div class="housing" aria-label="Chronology instrument">
 <div class="register"><div><small class="date"></small><strong class="calendar"></strong></div><div><small>Since last reply</small><strong class="elapsed"></strong></div></div>
 <div class="ledger"></div>
 <aside class="dispatch"><header><small>Mind Note</small><span class="signature">ADAM</span></header><p></p></aside>
-  </details>
+  </div>
  </div>`;
 
 function illustrate(root, scene, phase, rain) {

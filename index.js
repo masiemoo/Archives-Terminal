@@ -30,11 +30,25 @@ function mount(target){
   const data=entries[peers.indexOf(target)];
   if(!data)return;
   const art=card(kind,data);
+  if(kind==='clock'){
+   // Scene File uses this direct child and its summary for its drawer grid.
+   // Leave the native toggle, classes, order and open state intact.
+   const drawer=target.querySelector(':scope > details');
+   const summary=drawer?.querySelector(':scope > summary');
+   const body=summary?.nextElementSibling;
+   if(!body||body.tagName!=='DIV')return;
+   body.replaceChildren(art);
+   body.style.padding='0';
+   body.style.margin='0';
+   body.style.border='0';
+   for(const badge of summary.querySelectorAll('span')){
+    if(badge.textContent.trim()==='ASTROLABE')badge.textContent='BATHYSPHERE';
+   }
+  }else{
+   target.style.cssText='display:block;width:100%;min-width:0;flex:1 0 100%;box-sizing:border-box';
+   target.replaceChildren(art);
+  }
   mounted.set(target,art);
-  // The HUD is a wrapping flex row. Containers with inline-size containment
-  // otherwise contribute no intrinsic width to the parent.
-  target.style.cssText='display:block;width:100%;min-width:0;flex:1 0 100%;box-sizing:border-box';
-  target.replaceChildren(art);
  }catch(error){
   console.warn('[Archives Terminal] Kept the original card.',error.name);
  }
