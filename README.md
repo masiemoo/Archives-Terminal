@@ -1,6 +1,6 @@
 # Archives Terminal · ADAM
 
-Version 0.1.1 keeps the original Chronology drawer inside Scene File. Select Chronology to open or close the Bathysphere. Existing ADAM Lab 0.1 presets work unchanged. After updating, hard-refresh each browser.
+Version 0.1.2 lays out the Celestial Card horizontally in wider chats and keeps the original Chronology drawer inside Scene File. Select Chronology to open or close the Bathysphere. Existing ADAM Lab 0.1 presets work unchanged. After updating, hard-refresh each browser.
 
 An experimental SillyTavern UI extension for the Under Glass ADAM Lab preset. ADAM's Celestial Card uses film borders and a viewfinder. The Bathysphere shows story time, elapsed time, optional details and ADAM's note inside a collapsible Chronology drawer.
 

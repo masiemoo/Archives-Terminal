@@ -73,13 +73,28 @@ const css = `.at{padding:12px 4px 16px;box-sizing:border-box}
 .at .air{padding-inline:10px}
 .at .caption{height:40px}
 .at .dispatch p{white-space:pre-line}
+.at .celestial{max-width:912px}
+.at .celestial .enamel{padding:10px 11px 13px}
+.at .celestial .mast{height:auto;min-height:32px;letter-spacing:.08em}
+.at .celestial .place{font-size:clamp(19px,5.6cqw,26px);line-height:1.12;text-wrap:balance}
+.at .celestial .air{font:15px/1.35 Georgia,serif;padding:7px 8px 2px;text-wrap:balance}
+@container (min-width:520px){
+ .at .celestial .enamel{display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;padding:12px;column-gap:2%}
+ .at .celestial svg{grid-row:1/3;grid-column:1}
+ .at .celestial .mast{align-self:end;min-height:26px;font-size:clamp(10px,1.4cqw,12px)}
+ .at .celestial .inscription{align-self:start;padding:0 2% 6px}
+ .at .celestial .caption{color:var(--accent);margin-bottom:5px}
+ .at .celestial .caption:before,.at .celestial .caption:after{display:none}
+ .at .celestial .place{font-size:clamp(21px,3.55cqw,32px)}
+ .at .celestial .air{padding-top:10px;font-size:clamp(14px,1.95cqw,17px)}
+}
 .at [hidden]{display:none!important}
 .at .time{white-space:nowrap}
 .at .long{font-size:6.9cqw}
 .at[data-offscreen] *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.at *{animation:none!important;transition:none!important}}
 `;
-const sceneArt = `<div class="housing">
+const sceneArt = `<div class="housing celestial">
 <div class="enamel">
 <div class="mast"><span>◇</span> NEO-RAPTURE ARCHIVES <span>◇</span></div>
 <svg viewBox="0 0 600 360" width="100%" aria-label="ADAM’s viewfinder over the waterfront" role="img">
@@ -108,9 +123,9 @@ const sceneArt = `<div class="housing">
 <g id="roadTone"></g><path d="M0 0H600V360H0Z" fill="none" stroke="url(#roadGold)" stroke-width="7"/>
 <path d="M0 64L69 0M0 84L85 0M600 64L531 0M600 84L515 0M0 304L57 360M600 304L543 360" fill="none" stroke="url(#roadGold)" stroke-width="3"/>
 </svg>
-<div class="mast caption"></div>
+<div class="inscription"><div class="mast caption"></div>
 <div class="place"></div>
-<div class="air"></div>
+<div class="air"></div></div>
 </div></div>`;
 const clockArt = ` <div class="housing" aria-label="Chronology instrument">
   <div class="dial-body">
