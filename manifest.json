@@ -1,0 +1,10 @@
+{
+    "display_name": "Archives Terminal — ADAM",
+    "loading_order": 80,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "author": "The Rapture Society",
+    "version": "0.1.0",
+    "auto_update": false
+}
